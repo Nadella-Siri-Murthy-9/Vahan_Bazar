@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bike Price Trends</title>
+  <style>
+    body {
+      background: #0c0c0c;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+    /* ✅ Card */
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 30px;
+      border-radius: 12px;
+      width: 420px;
+      margin: 80px auto 0 auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    select, button {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: linear-gradient(45deg,#ff4500,#ff6a00);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255,69,0,0.4);
+    }
+
+    #trendResult {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #ffd166;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>📊 Predictive Price Trends</h1>
+  </header>
+
+  <!-- ✅ Content -->
+  <div class="card">
+    <select id="bikeModel">
+      <option value="Royal Enfield Classic 350">Royal Enfield Classic 350</option>
+      <option value="TVS Raider">TVS Raider</option>
+      <option value="Yamaha R15">Yamaha R15</option>
+    </select>
+    <button onclick="predictTrend()">Predict Trend</button>
+    <p id="trendResult"></p>
+  </div>
+
+  <script>
+    function predictTrend() {
+      const model = document.getElementById('bikeModel').value;
+      const trends = {
+        "Royal Enfield Classic 350": "📈 Prices expected to rise 5% next quarter due to demand.",
+        "TVS Raider": "📉 Slight dip expected as new models enter the market.",
+        "Yamaha R15": "📈 Stable resale value, best to sell around March 2026."
+      };
+      document.getElementById('trendResult').innerText = trends[model];
+    }
+  </script>
+
+</body>
+</html>

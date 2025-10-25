@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net" modified="2025-01-13T12:00:00.000Z" agent="Mozilla/5.0" version="24.8.1" editor="www.drawio.com" type="device">
+  <diagram id="vahanbazar-architecture" name="VahanBazar Architecture">
+    <mxGraphModel dx="1308" dy="785" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- User -->
+        <mxCell id="user" value="&#x1F468;&#x200D;&#x1F4BB; User" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="140" height="60" as="geometry" />
+        </mxCell>
+        <!-- Login Page -->
+        <mxCell id="login" value="Login.html<br/>Sign Up &amp; Login Modals" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="180" height="80" as="geometry" />
+        </mxCell>
+        <!-- Home Dashboard -->
+        <mxCell id="home" value="Home.html<br/>Landing Dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="180" height="80" as="geometry" />
+        </mxCell>
+        <!-- Navigation Group -->
+        <mxCell id="navContainer" value="Navigation Menu" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="180" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_bikes" value="Bikes.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_usedBikes" value="UsedBikes.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_details" value="Details.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_sell" value="Sell.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_cart" value="Cart.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_wishlist" value="Wishlist.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_orders" value="Orders.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_ride" value="RideBookings.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_customize" value="customization.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_tools" value="Smart Tools<br/>AI_Recommend.html<br/>LoanPredictor.html<br/>InsuranceQuotes.html<br/>PriceTrends.html<br/>EVLocator.html" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fbe5d6;strokeColor=#d79b00" vertex="1" parent="navContainer">
+          <mxGeometry width="180" height="120" as="geometry" />
+        </mxCell>
+        <!-- Backend Zone -->
+        <mxCell id="backend" value="Express.js Backend<br/>server.js" style="swimlane;horizontal=1;childLayout=stackLayout;startSize=30;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="640" y="200" width="220" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="api_auth" value="Auth APIs<br/>/api/signup<br/>/api/login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="backend">
+          <mxGeometry width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="api_bikes" value="Bike Catalog APIs<br/>/api/bikes
+/api/used-bikes
+/api/launches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="backend">
+          <mxGeometry width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="api_customer" value="Customer Actions
+/api/cart (localStorage)
+/api/orders
+/api/bookride" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="backend">
+          <mxGeometry width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="api_feedback" value="Feedback & Customization
+/api/reviews
+/api/customizations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="backend">
+          <mxGeometry width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="api_util" value="Utility Scripts
+seed.js | test-db.js
+seed-bikes.js | seed-launches.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="backend">
+          <mxGeometry width="220" height="70" as="geometry" />
+        </mxCell>
+        <!-- Database Cluster -->
+        <mxCell id="database" value="MongoDB Atlas Cluster" style="swimlane;horizontal=1;startSize=30;childLayout=stackLayout;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="940" y="240" width="220" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_users" value="Users" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_bikes" value="Bikes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_used" value="UsedBikes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_launches" value="Launches" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_orders" value="Checkout Orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_bookings" value="Ride Bookings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="collection_customization" value="Customizations & Reviews" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="database">
+          <mxGeometry width="220" height="80" as="geometry" />
+        </mxCell>
+        <!-- Static Assets -->
+        <mxCell id="assets" value="Static Assets
+HTML + CSS + JS
+Images" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00" vertex="1" parent="1">
+          <mxGeometry x="120" y="350" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="scripts" value="Shared Scripts
+app-data.js
+common.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00" vertex="1" parent="1">
+          <mxGeometry x="120" y="540" width="200" height="120" as="geometry" />
+        </mxCell>
+        <!-- Relationships -->
+        <mxCell id="edge_user_login" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf" edge="1" source="user" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_login_home" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6c8ebf" edge="1" source="login" target="home" parent="1" />
+        <mxCell id="edge_home_nav" value="Nav: header links" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00;fontStyle=1" edge="1" source="home" target="navContainer" parent="1" />
+        <mxCell id="edge_pages_backend" value="AJAX fetch()" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;fontStyle=1" edge="1" source="navContainer" target="backend" parent="1" />
+        <mxCell id="edge_login_backend" value="/api/login | /api/signup" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6;fontStyle=1" edge="1" source="login" target="backend" parent="1" />
+        <mxCell id="edge_backend_database" value="Mongoose ODM" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b85450;fontStyle=1" edge="1" source="backend" target="database" parent="1" />
+        <mxCell id="edge_assets_login" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00" edge="1" source="assets" target="login" parent="1" />
+        <mxCell id="edge_assets_home" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00" edge="1" source="assets" target="home" parent="1" />
+        <mxCell id="edge_scripts_pages" value="Shared data + helpers" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00;fontStyle=1" edge="1" source="scripts" target="navContainer" parent="1" />
+        <mxCell id="edge_scripts_login" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d79b00" edge="1" source="scripts" target="login" parent="1" />
+        <mxCell id="edge_home_backend" value="fetch('/api/launches')" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="home" target="backend" parent="1" />
+        <mxCell id="edge_details_backend" value="fetch('/api/used-bikes/:id')" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_details" target="backend" parent="1" />
+        <mxCell id="edge_cart_backend" value="POST /api/checkout" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_cart" target="backend" parent="1" />
+        <mxCell id="edge_wishlist_backend" value="localStorage only" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#9673a6" edge="1" source="nav_wishlist" target="backend" parent="1" />
+        <mxCell id="edge_orders_backend" value="GET /api/orders" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_orders" target="backend" parent="1" />
+        <mxCell id="edge_ride_backend" value="POST/GET /api/bookride" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_ride" target="backend" parent="1" />
+        <mxCell id="edge_custom_backend" value="POST/GET /api/customizations" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_customize" target="backend" parent="1" />
+        <mxCell id="edge_tools_backend" value="Various APIs" style="edgeStyle=elbowEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9673a6" edge="1" source="nav_tools" target="backend" parent="1" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

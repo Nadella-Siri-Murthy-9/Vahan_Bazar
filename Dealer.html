@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dealer Dashboard - VahanBazar</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background:#111;color:#fff;padding:20px;">
+  <h1>📊 Dealer Analytics</h1>
+  <canvas id="salesChart" width="400" height="200"></canvas>
+  <script>
+    const ctx = document.getElementById('salesChart');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Honda', 'Yamaha', 'Royal Enfield', 'Bajaj', 'TVS'],
+        datasets: [{
+          label: 'Units Sold',
+          data: [12, 19, 8, 5, 9],
+        }]
+      },
+    });
+  </script>
+</body>
+</html>

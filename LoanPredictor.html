@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bike Loan Eligibility Predictor</title>
+  <style>
+    body {
+      background: #0b0b0b;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+    /* ✅ Card Styling */
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 12px;
+      width: 400px;
+      margin: 80px auto 0 auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    input, select, button {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: linear-gradient(45deg,#ff4500,#ff6a00);
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255,69,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>🚀 Bike Loan Eligibility Predictor</h1>
+  </header>
+
+  <!-- ✅ Main Content -->
+  <div class="card">
+    <input type="number" id="income" placeholder="Monthly Income (₹)">
+    <input type="number" id="loanAmount" placeholder="Desired Loan Amount (₹)">
+    <input type="number" id="creditScore" placeholder="Credit Score (300–900)">
+    <button onclick="predictEligibility()">Check Eligibility</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function predictEligibility() {
+      const income = +document.getElementById('income').value;
+      const loan = +document.getElementById('loanAmount').value;
+      const credit = +document.getElementById('creditScore').value;
+      const ratio = income / loan;
+
+      let message;
+      if (credit > 750 && ratio > 0.5) message = "✅ Strong chance of approval!";
+      else if (credit > 650 && ratio > 0.3) message = "⚠️ Moderate chance of approval.";
+      else message = "❌ Low chance of approval. Improve your credit or reduce loan.";
+
+      document.getElementById('result').innerText = message;
+    }
+  </script>
+</body>
+</html>

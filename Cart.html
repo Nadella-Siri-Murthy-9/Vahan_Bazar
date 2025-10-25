@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vahan Bazar - Cart</title>
+
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+    /* 🛒 Cart Section */
+    .cart-container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,69,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff6347;
+      margin-bottom: 30px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #222;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      padding: 15px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .cart-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(255,69,0,0.3);
+    }
+
+    .cart-item img {
+      width: 120px;
+      height: 90px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .cart-info {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .cart-info h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #ffd166;
+    }
+
+    .cart-info p {
+      margin: 5px 0;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: #e63946;
+      border: none;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .remove-btn:hover {
+      background: #ff4500;
+      transform: scale(1.05);
+    }
+
+    .total-section {
+      text-align: right;
+      margin-top: 25px;
+      border-top: 2px solid #333;
+      padding-top: 15px;
+    }
+
+    .total-section h3 {
+      color: #06d6a0;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .checkout-btn {
+      background: #ff4500;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .checkout-btn:hover {
+      background: #ff6347;
+      transform: scale(1.05);
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: #aaa;
+      padding: 50px 0;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #000;
+      color: #888;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      border-top: 2px solid #ff4500;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html">Launches</a></li>
+        <li><a href="Sell.html">Sell</a></li>
+        <li><a href="UsedBikes.html">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content">
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+
+      <!--<select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select>-->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html" class="active">Cart</a></li>
+        <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Cart -->
+  <div class="cart-container">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="total-section" id="totalSection" style="display:none;">
+      <h3>Total: ₹<span id="totalPrice">0</span></h3>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <footer>© 2025 VahanBazar | Ride Smarter. Live Bolder.</footer>
+
+  <script>
+    const cartContainer = document.getElementById("cartItems");
+    const totalSection = document.getElementById("totalSection");
+    const totalPriceElement = document.getElementById("totalPrice");
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cartBikes")) || [];
+
+      if (!cart.length) {
+        cartContainer.innerHTML = '<p class="empty-cart">🛍️ Your cart is empty.<br>Start adding your favorite vehicles!</p>';
+        totalSection.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cartContainer.innerHTML = "";
+
+      cart.forEach((bike, index) => {
+        total += bike.price;
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <img src="${bike.images?.[0] || 'https://source.unsplash.com/400x300/?motorbike'}" alt="${bike.name}">
+            <div class="cart-info">
+              <h3>${bike.name}</h3>
+              <p><b>Brand:</b> ${bike.brand}</p>
+              <p><b>Fuel:</b> ${bike.fuel}</p>
+              <p><b>Price:</b> ₹${bike.price.toLocaleString()}</p>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      totalSection.style.display = "block";
+      totalPriceElement.textContent = total.toLocaleString();
+    }
+
+    function calculateOnRoadPrice(basePrice) {
+      const onRoadMultiplier = 1.1; // simple 10% markup for demo
+      return Math.round(basePrice * onRoadMultiplier);
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cartBikes")) || [];
+      const removed = cart.splice(index, 1)[0];
+      localStorage.setItem("cartBikes", JSON.stringify(cart));
+      alert(`❌ Removed ${removed.name} from cart`);
+      loadCart();
+    }
+
+    async function checkout() {
+      const cart = JSON.parse(localStorage.getItem("cartBikes")) || [];
+      if (!cart.length) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      const user = localStorage.getItem("loggedInUser") || "Guest";
+      const userEmail = localStorage.getItem("loggedInUserEmail") || "guest@example.com";
+
+      const payload = {
+        items: cart.map(item => ({
+          name: item.name,
+          fuel: item.fuel,
+          brand: item.brand,
+          price: item.price,
+          onRoutePrice: item.onRoutePrice || calculateOnRoadPrice(item.price)
+        })),
+        user,
+        userEmail
+      };
+
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to complete checkout.');
+        }
+
+        alert('✅ Checkout successful! Order saved.');
+        localStorage.removeItem("cartBikes");
+        loadCart();
+      } catch (error) {
+        console.error('Checkout error:', error);
+        alert(`❌ Checkout failed: ${error.message}`);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+
+    // Initialize
+    loadCart();
+  </script>
+</body>
+</html>

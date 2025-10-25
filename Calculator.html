@@ -1,0 +1,351 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vahan Bazar - Calculator</title>
+
+  <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please login to access this page.");
+      window.location.href = "index.html"; // redirect to login page
+    }
+  </script>
+
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* 🔙 Back Header */
+    header {
+      background: #000;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* left align arrow */
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Back Arrow Button */
+    .back-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.15);
+      color: #ff4500;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #1a1a1a;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffd166;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 15px;
+      background: #222;
+      color: #fff;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #e63946;
+      color: #fff;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #d62839;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #222;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .result h3 {
+      margin: 0 0 10px;
+      color: #06d6a0;
+    }
+
+    /* Multi-bank EMI Planner */
+    .emi-planner input {
+      width: 200px;
+      background: #222;
+      color: #fff;
+      border: none;
+    }
+    .emi-planner button {
+      background: #ff4500;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .emi-planner button:hover {
+      background: #ff6347;
+    }
+
+    /* Exchange Calculator */
+    .exchange-calculator input {
+      width: 200px;
+      background: #222;
+      color: #fff;
+      border: none;
+    }
+    .exchange-calculator button:hover {
+      background:#ff6347;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔙 Back Header -->
+  <header>
+    <button class="back-btn" onclick="goBack()">&#8592;</button>
+  </header>
+
+  <!-- Basic EMI Calculator -->
+  <div class="container">
+    <h2>🏍️ EMI Calculator</h2>
+
+    <label for="price">Bike Price (₹):</label>
+    <input type="number" id="price" placeholder="Enter bike price">
+
+    <label for="downPayment">Down Payment (₹):</label>
+    <input type="number" id="downPayment" placeholder="Enter down payment">
+
+    <label for="rate">Interest Rate (% per annum):</label>
+    <input type="number" id="rate" placeholder="Enter interest rate">
+
+    <label for="tenure">Loan Tenure (Months):</label>
+    <input type="number" id="tenure" placeholder="Enter tenure in months">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <div class="result" id="resultBox" style="display:none;">
+      <h3>Calculation Result</h3>
+      <p id="emi"></p>
+      <p id="totalInterest"></p>
+      <p id="totalPayment"></p>
+    </div>
+  </div>
+
+  <!-- Multi-Bank EMI Comparison -->
+  <div class="emi-planner" style="margin:30px; background:#1a1a1a; padding:20px; border-radius:10px;">
+    <h2>💰 Personalized EMI Planner (Compare Banks)</h2>
+
+    <div style="margin-bottom:10px;">
+      <label>Bike Price (₹): </label>
+      <input type="number" id="bikePrice" placeholder="Enter bike price" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Down Payment (₹): </label>
+      <input type="number" id="bankDown" placeholder="Enter down payment" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Loan Tenure (Months): </label>
+      <input type="number" id="bankTenure" placeholder="e.g. 36" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <button onclick="calculateEMIs()">Calculate EMI</button>
+
+    <div id="emiResults" style="margin-top:20px;"></div>
+  </div>
+
+  <!-- 🔁 Exchange / Upgrade Calculator -->
+  <div class="exchange-calculator" style="margin:30px; background:#1a1a1a; padding:20px; border-radius:10px;">
+    <h2>🔁 Exchange / Upgrade Calculator</h2>
+    <p>Check how much extra you’ll pay when upgrading your old bike.</p>
+
+    <div style="margin-bottom:10px;">
+      <label>New Bike Price (₹):</label><br>
+      <input type="number" id="newBikePrice" placeholder="e.g. 120000" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Old Bike Resale Value (₹):</label><br>
+      <input type="number" id="oldBikeValue" placeholder="e.g. 45000" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label>Exchange Bonus (if any ₹):</label><br>
+      <input type="number" id="exchangeBonus" placeholder="e.g. 5000" style="padding:8px; border-radius:5px;">
+    </div>
+
+    <button onclick="calculateExchange()" style="background:#ff4500; color:white; padding:10px 15px; border:none; border-radius:5px; font-weight:bold;">Calculate Upgrade Cost</button>
+
+    <div id="exchangeResult" style="margin-top:15px; background:#222; padding:15px; border-radius:8px; display:none;"></div>
+  </div>
+
+  <script>
+    // 🔙 Go back to the details page
+    function goBack() {
+      const ref = document.referrer;
+      if (ref && ref.includes("Details.html")) {
+        window.location.href = ref;
+      } else {
+        window.history.back();
+      }
+    }
+
+    // Basic EMI Calculator
+    function calculateEMI() {
+      const price = parseFloat(document.getElementById("price").value);
+      const downPayment = parseFloat(document.getElementById("downPayment").value);
+      const rate = parseFloat(document.getElementById("rate").value);
+      const tenure = parseFloat(document.getElementById("tenure").value);
+
+      if (isNaN(price) || isNaN(downPayment) || isNaN(rate) || isNaN(tenure)) {
+        alert("⚠️ Please fill all fields properly!");
+        return;
+      }
+
+      const loanAmount = price - downPayment;
+      const monthlyRate = rate / 12 / 100;
+
+      const emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, tenure)) /
+                  (Math.pow(1 + monthlyRate, tenure) - 1);
+
+      const totalPayment = emi * tenure;
+      const totalInterest = totalPayment - loanAmount;
+
+      document.getElementById("resultBox").style.display = "block";
+      document.getElementById("emi").innerHTML = `Monthly EMI: <b>₹${emi.toFixed(2)}</b>`;
+      document.getElementById("totalInterest").innerHTML = `Total Interest: <b>₹${totalInterest.toFixed(2)}</b>`;
+      document.getElementById("totalPayment").innerHTML = `Total Payment: <b>₹${totalPayment.toFixed(2)}</b>`;
+    }
+
+    // Multi-Bank EMI Comparison
+    function calculateEMIs() {
+      const price = Number(document.getElementById("bikePrice").value);
+      const down = Number(document.getElementById("bankDown").value);
+      const months = Number(document.getElementById("bankTenure").value);
+
+      if (!price || !down || !months) {
+        alert("⚠️ Please fill all fields correctly!");
+        return;
+      }
+
+      const principal = price - down;
+      const banks = [
+        { name: "SBI Bank", rate: 9.5 },
+        { name: "HDFC Bank", rate: 10.2 },
+        { name: "ICICI Bank", rate: 10.8 },
+        { name: "Bajaj Finance", rate: 11.5 },
+        { name: "Axis Bank", rate: 10.0 },
+      ];
+
+      const results = banks.map(b => {
+        const r = b.rate / (12 * 100);
+        const emi = (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+        return { bank: b.name, rate: b.rate, emi: emi.toFixed(2) };
+      });
+
+      const lowest = Math.min(...results.map(r => parseFloat(r.emi)));
+
+      const table = `
+        <table border="1" cellpadding="10" style="width:100%; text-align:center; border-collapse:collapse; background:#222; color:white;">
+          <tr style="background:#ff4500;">
+            <th>Bank</th>
+            <th>Interest Rate (%)</th>
+            <th>Estimated EMI (₹)</th>
+          </tr>
+          ${results.map(r => `
+            <tr style="${r.emi == lowest.toFixed(2) ? 'background:#063; font-weight:bold;' : ''}">
+              <td>${r.bank}</td>
+              <td>${r.rate}%</td>
+              <td>₹${r.emi}</td>
+            </tr>
+          `).join('')}
+        </table>
+        <p style="margin-top:10px; color:#0f0;">💡 Best Offer: ${results.find(r => r.emi == lowest.toFixed(2)).bank} (₹${lowest.toFixed(2)}/month)</p>
+      `;
+
+      document.getElementById("emiResults").innerHTML = table;
+    }
+
+    // 🔁 Exchange / Upgrade Calculator Logic
+    function calculateExchange() {
+      const newPrice = Number(document.getElementById("newBikePrice").value);
+      const oldValue = Number(document.getElementById("oldBikeValue").value);
+      const bonus = Number(document.getElementById("exchangeBonus").value) || 0;
+
+      if (!newPrice || !oldValue) {
+        alert("⚠️ Please enter both New Bike Price and Old Bike Value!");
+        return;
+      }
+
+      const topUp = newPrice - (oldValue + bonus);
+      const resultBox = document.getElementById("exchangeResult");
+      resultBox.style.display = "block";
+
+      if (topUp <= 0) {
+        resultBox.innerHTML = `<p style='color:#0f0;'>🎉 Great deal! Your old bike + bonus cover the new bike’s cost.</p>`;
+      } else {
+        resultBox.innerHTML = `
+          <h3 style='color:#ffd166;'>Upgrade Summary</h3>
+          <p>New Bike Price: ₹${newPrice.toLocaleString()}</p>
+          <p>Old Bike Value + Bonus: ₹${(oldValue + bonus).toLocaleString()}</p>
+          <p><b style='color:#06d6a0;'>Top-up Required: ₹${topUp.toLocaleString()}</b></p>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>

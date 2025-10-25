@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Your Bike - VahanBazar</title>
+
+  <!-- Require Login -->
+  <!-- <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please login to access this page.");
+      window.location.href = "index.html";
+    }
+  </script> -->
+
+  <!-- Shared scripts -->
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+
+    /* ✅ Page Content */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #06d6a0;
+    }
+
+    /* ✅ Form */
+    form {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      margin-bottom: 30px;
+    }
+
+    form label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    form button {
+      background: #06d6a0;
+      color: #000;
+      font-weight: bold;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #05b589;
+    }
+
+    #preview {
+      display: none;
+      width: 200px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    /* ✅ Listings Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    /* ✅ Card Styling */
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 16px rgba(255,69,0,0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #222;
+      background: #000;
+    }
+
+    .info {
+      padding: 15px;
+    }
+
+    .info h3 {
+      margin: 0 0 10px;
+      color: #ffd166;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .info p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #ccc;
+      text-align: left;
+    }
+
+    .info button {
+      background: #ff4500;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 5px 3px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .info button:hover {
+      background: #e63946;
+    }
+
+    .edit-btn {
+      background: #06d6a0;
+      color: #000;
+    }
+
+    .delete-btn {
+      background: #e63946;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #000;
+      color: #888;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html">Launches</a></li>
+        <li><a href="Sell.html" class="active">Sell</a></li>
+        <li><a href="UsedBikes.html">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content">
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+
+    <!-- <select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select> -->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html">Cart</a></li>
+        <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🛵 Sell Section -->
+  <div class="container">
+    <h2>📢 Sell Your Bike</h2>
+
+    <!-- Form -->
+    <form id="sellForm">
+      <label for="brand">Brand</label>
+      <input type="text" id="brand" required>
+
+      <label for="model">Model</label>
+      <input type="text" id="model" required>
+
+      <label for="year">Year</label>
+      <input type="number" id="year" required>
+
+      <label for="price">Price (₹)</label>
+      <input type="number" id="price" required>
+
+      <label for="desc">Description</label>
+      <textarea id="desc" rows="3" required></textarea>
+
+      <label for="image">Bike Images (URLs)</label>
+      <input type="text" id="image" placeholder="Enter one or multiple image URLs separated by commas" required>
+      <img id="preview" />
+
+      <button type="submit">🚀 Save Listing</button>
+    </form>
+
+    <!-- Listings -->
+    <h2>🛵 Your Listings</h2>
+    <div class="grid" id="bikeGrid"></div>
+  </div>
+
+  <footer>© 2025 VahanBazar | Smart Mobility Platform</footer>
+
+  <!-- ✅ Script -->
+  <script>
+  (() => {
+    const loggedInUser = "Test Data"; // Temporary for testing, replace with localStorage.getItem("loggedInUser") when login is implemented
+    // const loggedInUser = localStorage.getItem("loggedInUser");
+    // if (!loggedInUser) {
+    //   alert("Please login to access Sell page.");
+    //   window.location.href = "Login.html";
+    //   return;
+    // }
+
+    function slugify(text) {
+      return String(text).toLowerCase().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '');
+    }
+
+    const sellForm = document.getElementById("sellForm");
+    const bikeGrid = document.getElementById("bikeGrid");
+    const imageInput = document.getElementById("image");
+    const previewImg = document.getElementById("preview");
+    let editingId = null;
+
+    const USER_LISTINGS_KEY = "userListings";
+
+    imageInput.addEventListener("input", () => {
+      const val = imageInput.value.trim();
+      if (val.includes(",")) previewImg.src = val.split(",")[0].trim();
+      else previewImg.src = val;
+      previewImg.style.display = val ? "block" : "none";
+    });
+
+    async function loadUserListings() {
+      try {
+        const response = await fetch('/api/used-bikes');
+        if (!response.ok) {
+          throw new Error('Failed to fetch used bikes');
+        }
+        return await response.json();
+      } catch (error) {
+        console.error('Error loading used bikes:', error);
+        return [];
+      }
+    }
+
+    async function saveUserListing(listing, id) {
+      try {
+        // If id is provided and not empty, it's an update (PUT), otherwise it's a new listing (POST)
+        const isUpdate = id && id !== "";
+        const method = isUpdate ? 'PUT' : 'POST';
+        console.log(method);
+        console.log(isUpdate);
+        const url = isUpdate ? `/api/used-bikes/${id}` : '/api/used-bikes';
+        console.log(url);
+        const response = await fetch(url, {
+          method: method,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(listing)
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to ${method === 'POST' ? 'create' : 'update'} listing`);
+        }
+
+        const result = await response.json();
+        console.log(result);
+        return result;
+      } catch (error) {
+        console.error('Error saving listing:', error);
+        throw error;
+      }
+    }
+
+    // Function to save multiple listings to the usedbikes collection
+    async function saveUserListings(listings) {
+      const results = [];
+      for (const listing of listings) {
+        try {
+          const result = await saveUserListing(listing, "");
+          results.push({ success: true, listing: listing.id, result });
+        } catch (error) {
+          results.push({ success: false, listing: listing.id, error: error.message });
+        }
+      }
+      return results;
+    }
+
+    async function deleteUserListing(id) {
+      try {
+        const response = await fetch(`/api/used-bikes/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to delete listing');
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.error('Error deleting listing:', error);
+        throw error;
+      }
+    }
+
+    
+
+
+    async function mergeUserListingsIntoGlobal() {
+      window.BIKES = window.BIKES || [];
+      const ids = new Set(window.BIKES.map(b => b.id));
+      const listings = await loadUserListings();
+      listings.forEach(l => {
+        if (l && !ids.has(l.id)) {
+          window.BIKES.push(l);
+          ids.add(l.id);
+        }
+      });
+    }
+
+    async function renderListings() {
+      const listings = await loadUserListings();
+      bikeGrid.innerHTML = "";
+      if (!listings.length) {
+        bikeGrid.innerHTML = "<p style='text-align:center;color:#bbb;'>No listings yet. Add one above.</p>";
+        return;
+      }
+
+      listings.forEach(l => {
+        const isOwner = l.owner === "Test Data";
+        bikeGrid.innerHTML += `
+          <div class="card">
+            <img src="${(l.images && l.images[0]) || 'https://source.unsplash.com/400x300/?motorbike'}" alt="${l.brand}">
+            <div class="info">
+              <h3>${l.brand} ${l.model} ${l.year ? '('+l.year+')' : ''}</h3>
+              <p><b>Price:</b> ₹${l.price.toLocaleString()}</p>
+              <p>${l.desc}</p>
+              <div style="text-align:center; margin-top:8px;">
+                <button onclick="goToDetails('${l.id}')">View</button>
+                <button onclick="openMap('${encodeURIComponent(l.brand + ' ' + l.model)}')">Nearby</button>
+                <!--${isOwner ? `<button class="edit-btn" onclick="editListing('${l.id}')">Edit</button>
+                  <button class="delete-btn" onclick="deleteListing('${l.id}')">Delete</button>` : ''}-->
+                  <button class="edit-btn" onclick="editListing('${l.id}')">Edit</button>
+                  <button class="delete-btn" onclick="deleteListing('${l.id}')">Delete</button>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    // Function to edit a listing
+    async function editListing(id) {
+      try {
+        const response = await fetch(`/api/used-bikes/${id}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch listing');
+        }
+        const listing = await response.json();
+
+        // Populate the form with the listing data
+        document.getElementById("brand").value = listing.brand || '';
+        document.getElementById("model").value = listing.model || '';
+        document.getElementById("year").value = listing.year || '';
+        document.getElementById("price").value = listing.price || '';
+        document.getElementById("desc").value = listing.desc || '';
+        document.getElementById("image").value = (listing.images && listing.images.join(', ')) || '';
+
+        // Set editingId to the current listing ID
+        editingId = id;
+
+        // Update the submit button text
+        const submitButton = document.querySelector('#sellForm button[type="submit"]');
+        submitButton.textContent = 'Update Listing';
+
+        // Scroll to the form
+        document.getElementById("sellForm").scrollIntoView({ behavior: 'smooth' });
+      } catch (error) {
+        console.error('Error editing listing:', error);
+        alert('Error loading listing for edit: ' + error.message);
+      }
+    }
+
+    // Expose to global scope
+    window.editListing = editListing;
+
+    // Function to delete a listing
+    async function deleteListing(id) {
+      if (!confirm('Are you sure you want to delete this listing?')) {
+        return;
+      }
+
+      try {
+        await deleteUserListing(id);
+        alert('Listing deleted successfully!');
+        await renderListings();
+      } catch (error) {
+        console.error('Error deleting listing:', error);
+        alert('Error deleting listing: ' + error.message);
+      }
+    }
+
+    // Expose to global scope
+    window.deleteListing = deleteListing;
+  
+
+    
+    sellForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      try {
+        const brand = document.getElementById("brand").value.trim();
+        const model = document.getElementById("model").value.trim();
+        const year = +document.getElementById("year").value;
+        const price = +document.getElementById("price").value;
+        const desc = document.getElementById("desc").value.trim();
+        const image = document.getElementById("image").value.trim();
+        //let id;
+
+        if (!brand || !model || !price || !image) return alert("Please fill required fields.");
+
+        const images = image.split(",").map(x => x.trim()).filter(x => x);
+        const id = editingId || ""; // Use existing ID for edits, empty string for new entries
+
+        const listing = {
+          name: `${brand} ${model}`,
+          brand,
+          model,
+          year,
+          price,
+          fuel: "Petrol",
+          category: "Commuter",
+          specs: {},
+          images,
+          desc,
+          owner: "Test Data",
+          location: "",
+          createdAt: new Date().toISOString(),
+          status: "available"
+        };
+
+        await saveUserListing(listing, id);
+
+        if (editingId) {
+          editingId = null;
+          alert("Listing updated successfully!");
+        } else {
+          alert("Listing added successfully!");
+        }
+
+        await mergeUserListingsIntoGlobal();
+        await renderListings();
+        sellForm.reset();
+        previewImg.style.display = "none";
+
+        // Reset the submit button text
+        const submitButton = document.querySelector('#sellForm button[type="submit"]');
+        submitButton.textContent = '🚀 Save Listing';
+      } catch (error) {
+        alert("Error saving listing: " + error.message);
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+
+    window.openMap = function(q) {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, "_blank");
+    };
+
+    (async () => {
+      try {
+        await mergeUserListingsIntoGlobal();
+        await renderListings();
+      } catch (error) {
+        console.error('Error initializing:', error);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

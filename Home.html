@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VahanBazar - Find Your Perfect Ride</title>
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    /* === GLOBAL STYLES === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+
+    /* === HERO BANNER === */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      background: url("banner.jpeg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 8%;
+      color: #fff;
+      box-shadow: inset 0 0 150px rgba(0,0,0,0.6);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      animation: slideUp 1.4s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: 900;
+      color: #ffcc33;
+      text-shadow: 4px 4px 20px rgba(0,0,0,0.7);
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #f3f3f3;
+      line-height: 1.7;
+      background: rgba(0,0,0,0.4);
+      padding: 10px 18px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 768px) {
+      .hero {
+        height: 65vh;
+        justify-content: center;
+        text-align: center;
+        padding: 0 6%;
+      }
+      .hero h1 {
+        font-size: 36px;
+      }
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    /* === PROMO SECTION === */
+    .promo {
+      margin: 40px auto 20px auto;
+      text-align: center;
+      background: linear-gradient(90deg, #ff4500, #e63946);
+      color: #fff;
+      padding: 40px 20px;
+      border-radius: 12px;
+      max-width: 1100px;
+      box-shadow: 0 0 20px rgba(255,69,0,0.3);
+    }
+    .promo h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .promo p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .promo button {
+      background: #000;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .promo button:hover { background: #fff; color: #000; }
+
+    /* === CARD GRID === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 20px auto 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: linear-gradient(145deg, #1a1a1a, #202020);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 10px rgba(255,69,0,0.2);
+      text-align: center;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(255,69,0,0.5);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background-color: #111;
+      padding: 10px;
+    }
+    .info {
+      padding: 15px;
+    }
+    .info h3 {
+      color: #06d6a0;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .info p {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .info button {
+      background: #ff4500;
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .info button:hover { background: #e63946; }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ NAVBAR -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html" class="active">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html">Launches</a></li>
+        <li><a href="Sell.html">Sell</a></li>
+        <li><a href="UsedBikes.html">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content"> 
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+        <!--<select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select>-->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html">Cart</a></li>
+        <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🏍️ HERO BANNER -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Perfect Ride</h1>
+      <p>Explore a world of bikes, scooters, and EVs perfectly matched to your lifestyle. Let VahanBazar guide your next adventure.</p>
+    </div>
+  </section>
+
+  <!-- 🏍️ AVAILABLE BIKES PROMO -->
+  <div class="promo">
+    <h2>🏍️ Available Bikes</h2>
+    <p>Explore our top-selling and most popular bikes across India.</p>
+    <button onclick="window.location.href='Bikes.html'">View All Bikes</button>
+  </div>
+
+  <!-- 🏍️ TRENDING BIKE GRID -->
+  <div class="grid" id="bikeGrid"></div>
+
+  <!-- 🚀 PROMO BANNER -->
+  <div class="promo">
+    <h2>🚀 New Launches Alert!</h2>
+    <p>Stay updated with the latest bikes hitting the roads soon.</p>
+    <button onclick="window.location.href='Launches.html'">View Launches</button>
+  </div>
+
+  <!-- 🏍️ UPCOMING LAUNCHES -->
+  <div class="grid" id="launchGrid"></div>
+  <a style = "text-decoration: None;"href="http://localhost:8000"><button style="display:block; margin: 0 auto 40px auto; background:#ff4500; color:#fff; padding:10px 24px; border:none; border-radius:6px; font-weight:bold; cursor:pointer;" onclick="window.location.href='Launches.html'"> AI ChatBot</button></a>
+  <footer>© 2025 VahanBazar | Ride Smarter. Live Bolder.</footer>
+
+  <script>
+    const bikes = window.BIKES || [];
+    //const launches = window.LAUNCHES || [];
+    const bikeGrid = document.getElementById("bikeGrid");
+    const launchGrid = document.getElementById("launchGrid");
+
+    // Render Trending Bikes
+    function renderBikes(list) {
+      bikeGrid.innerHTML = "";
+      list.forEach(b => {
+        bikeGrid.innerHTML += `
+          <div class="card">
+            <img src="${b.images?.[0] || 'placeholder.jpg'}" alt="${b.name}">
+            <div class="info">
+              <h3>${b.name}</h3>
+              <p><b>Price:</b> ${formatPrice(b.price)}</p>
+              <p><b>Mileage:</b> ${b.specs?.mileage || 'N/A'}</p>
+              <button onclick="goToDetails('${b.id}')">View Details</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    async function viewDetails(id) {
+      try {
+
+        const response = await fetch(`/api/launches/${id}`);
+        console.log(response);
+        if (!response.ok) {
+          throw new Error('Failed to fetch Launch details');
+        }
+        const launchBike = await response.json();
+        localStorage.setItem('launchDetails', JSON.stringify(launchBike));
+        window.location.href = `Details.html?bike=${encodeURIComponent(launchBike.id)}&type=launch`;
+      } catch (error) {
+        console.error('Error fetching Launch bike details:', error);
+        alert('Failed to load Launch bike details. Please try again.');
+      }
+    }
+
+    // Render Launches
+    async function renderLaunches() {
+      try{
+      const response = await fetch('/api/launches');
+      const launches = await response.json();
+      console.log(launches)
+      launchGrid.innerHTML = "";
+      launches.forEach(l => {
+        console.log("id:",l.id);
+        launchGrid.innerHTML += `
+          <div class="card">
+            <img src="${l.img}" alt="${l.name}">
+            <div class="info">
+              <h3>${l.name}</h3>
+              <p><b>Expected:</b> ${new Date(l.launchDate).toDateString()}</p>
+              <p><b>Price:</b> ${l.expectedPrice}</p>
+              <button onclick="viewDetails('${l.id}')">View Details</button>
+            </div>
+          </div>`;
+        });
+      }catch(error){
+        console.error('Error fetching launches:', error);
+      }
+    }
+
+    renderBikes(bikes.slice(0, 6));
+    renderLaunches();
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

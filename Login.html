@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | VahanBazar</title>
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    /* === GLOBAL === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .login-btn {
+      background: #ff4500;
+      color: #fff;
+    }
+
+    .signup-btn {
+      background: #fff;
+      color: #ff4500;
+    }
+
+    .auth-buttons button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(255,69,0,0.3);
+    }
+
+    /* === HERO SECTION === */
+   #bc {
+    background-image: url("Motor Bikes Scooters EVs.jpg");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 80vh; /* slightly reduced */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* top-aligned instead of center */
+    text-align: center;
+    position: relative;
+    padding-top: 100px; /* added to match alignment in screenshot */
+    box-shadow: inset 0 0 150px rgba(0,0,0,0.6);
+  }
+
+
+    #inmain {
+      padding-top:0px;
+      font-style: italic;
+      font-size: 42px;
+      color: #fff;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.6);
+      /* padding: 0 20px; */
+      /* max-width: 900px; */
+      /* line-height: 1.4; */
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    /* === MODALS === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 35px 30px;
+      border-radius: 20px;
+      width: 380px;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      text-align: center;
+      color: #ff4500;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #ddd;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    .modal-content input:focus {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .modal-content button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #ff4500, #ff6a00);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .modal-content button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(255,69,0,0.4);
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .close:hover { color: #fff; }
+
+    .extra-links {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .extra-links a {
+      color: #ff9966;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .extra-links a:hover {
+      color: #ff4500;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ HEADER -->
+  <header>
+    <div class="logo"><a href="login.html">VahanBazar</a></div>
+    <div class="auth-buttons" id="authArea">
+      <button class="login-btn" onclick="openModal('loginModal')">Log In</button>
+      <button class="signup-btn" onclick="openModal('signupModal')">Sign Up</button>
+    </div>
+  </header>
+
+  <!-- ✅ HERO -->
+  <section id="bc">
+    <h1 id="inmain">
+      Riding is not just about the destination; It's about the journey!
+    </h1>
+  </section>
+
+  <!-- ✅ LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Welcome Back</h2>
+      <div class="form-group">
+        <label for="loginUser">Email or Username</label>
+        <input type="text" id="loginUser" placeholder="Enter your email or username">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter your password">
+      </div>
+      <button onclick="login()">Login</button>
+      <div class="extra-links">
+        <a href="#" onclick="forgotPassword()">Forgot Password?</a><br>
+        <a href="#" onclick="switchToSignup()">Don’t have an account? Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ SIGNUP MODAL -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('signupModal')">&times;</span>
+      <h2>Create Your Account</h2>
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email">
+      </div>
+      <div class="form-group">
+        <label for="signupUser">Username</label>
+        <input type="text" id="signupUser" placeholder="Choose a username">
+      </div>
+      <div class="form-group">
+        <label for="signupPass">Password</label>
+        <input type="password" id="signupPass" placeholder="Create a password">
+      </div>
+      <small style="color:#ff9966;font-size:13px;display:block;margin-top:-10px;">
+        Password must include: 8+ characters, 1 uppercase, 1 lowercase, 1 number & 1 special symbol.
+      </small>
+      <button onclick="signup()">Sign Up</button>
+      <div class="extra-links">
+        <a href="#" onclick="switchToLogin()">Already have an account? Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    © 2025 VahanBazar | Ride Smarter. Live Bolder.
+  </footer>
+
+  <script>
+    function openModal(id) { document.getElementById(id).style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    function switchToSignup() { closeModal('loginModal'); openModal('signupModal'); }
+    function switchToLogin() { closeModal('signupModal'); openModal('loginModal'); }
+
+    // === SIGNUP ===
+    async function signup() {
+      const fullName = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const userName = document.getElementById("signupUser").value.trim();
+      const password = document.getElementById("signupPass").value.trim();
+
+      if (!fullName || !email || !userName || !password) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, userName, email, password })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          alert(data.message);
+          closeModal("signupModal");
+          openModal("loginModal");
+        } else {
+          alert(data.error);
+        }
+      } catch (error) {
+        alert('An error occurred: ' + error.message);
+      }
+    }
+
+    // === LOGIN ===
+    async function login() {
+      const userInput = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+
+      if (!userInput || !password) {
+        alert("Please enter username/email and password!");
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userInput, password })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          localStorage.setItem("loggedInUser", data.userName);
+          localStorage.setItem("loggedInUserEmail", data.email);
+          alert(data.message);
+          window.location.href = "Home.html";
+        } else {
+          alert(data.error);
+        }
+      } catch (error) {
+        alert('An error occurred: ' + error.message);
+      }
+    }
+
+    function forgotPassword() {
+      alert("Forgot password feature is not implemented yet. Please contact support.");
+    }
+
+    // Close modal when clicking outside
+    window.onclick = e => {
+      if (e.target.classList.contains("modal")) e.target.style.display = "none";
+    };
+  </script>
+</body>
+</html>

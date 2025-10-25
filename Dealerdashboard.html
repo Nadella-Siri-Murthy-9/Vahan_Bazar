@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dealer Dashboard - Vahan Bazar</title>
+
+  <!-- Guard -->
+  <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please login first!");
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <!-- Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+    }
+    header {
+      background: #000;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #e63946;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #e63946;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(255,69,0,0.3);
+    }
+
+    .container {
+      padding: 20px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      text-align: center;
+      margin: 10px;
+    }
+    .stat-box h3 {
+      color: #ff4500;
+      margin: 5px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table th, table td {
+      padding: 12px;
+      border-bottom: 1px solid #333;
+      text-align: center;
+    }
+    table th {
+      background: #ff4500;
+      color: #fff;
+    }
+    tr:hover {
+      background: #222;
+    }
+    button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .edit-btn {
+      background: #06d6a0;
+      color: #000;
+    }
+    .sold-btn {
+      background: #ff4500;
+      color: #fff;
+    }
+    canvas {
+      margin-top: 40px;
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #222;
+      padding: 25px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+      color: #fff;
+    }
+    .modal-content input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    .close {
+      float: right;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    #logo1 { color: #e63946; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="Login.html" id="logo1">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <!-- <li><a href="Home.html">Home</a></li> -->
+        <!-- <li><a href="Sell.html">Sell</a></li> -->
+        <!-- <li><a href="DealerDashboard.html" class="active">Dealer Dashboard</a></li> -->
+         <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" class="logout-btn" onclick="logout()">Logout</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>📊 Dealer Dashboard</h2>
+    <p>Welcome, <b id="dealerName"></b>! Manage your listings and view performance.</p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3 id="totalBikes">0</h3>
+        <p>Total Bikes Listed</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="totalLeads">0</h3>
+        <p>Leads Received</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="soldCount">0</h3>
+        <p>Bikes Sold</p>
+      </div>
+    </div>
+
+    <h3>🛵 Your Inventory</h3>
+    <table id="bikeTable">
+      <thead>
+        <tr>
+          <th>Bike Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Views</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <canvas id="viewChart" width="400" height="200"></canvas>
+  </div>
+
+  <!-- ✏️ Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('editModal')">&times;</span>
+      <h2>Edit Bike</h2>
+      <input type="text" id="editName" placeholder="Bike Name" />
+      <input type="number" id="editPrice" placeholder="Price" />
+      <input type="text" id="editCategory" placeholder="Category" />
+      <button onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <script>
+    const dealer = localStorage.getItem("loggedInUser");
+    document.getElementById("dealerName").innerText = dealer;
+
+    let bikes = JSON.parse(localStorage.getItem("bikes")) || (window.BIKES || []);
+    let dealerBikes = bikes.filter(b => b.owner === dealer);
+    const tableBody = document.querySelector("#bikeTable tbody");
+    let editIndex = null;
+
+    // Render bikes in table
+    function renderTable() {
+      tableBody.innerHTML = "";
+      dealerBikes.forEach((bike, index) => {
+        bike.views = bike.views || Math.floor(Math.random() * 100 + 20);
+        const row = `
+          <tr>
+            <td>${bike.name}</td>
+            <td>${formatPrice(bike.price)}</td>
+            <td>${bike.category}</td>
+            <td>${bike.status || "Available"}</td>
+            <td>${bike.views}</td>
+            <td>
+              <button class="edit-btn" onclick="openEdit(${index})">Edit</button>
+              <button class="sold-btn" onclick="markSold(${index})">Mark Sold</button>
+            </td>
+          </tr>`;
+        tableBody.innerHTML += row;
+      });
+
+      document.getElementById("totalBikes").innerText = dealerBikes.length;
+      document.getElementById("soldCount").innerText = dealerBikes.filter(b => b.status === "Sold").length;
+
+      const leads = JSON.parse(localStorage.getItem("testRides")) || [];
+      const dealerLeads = leads.filter(l => dealerBikes.some(b => b.name === l.bike));
+      document.getElementById("totalLeads").innerText = dealerLeads.length;
+
+      renderChart();
+    }
+
+    function openEdit(index) {
+      const b = dealerBikes[index];
+      editIndex = index;
+      document.getElementById("editName").value = b.name;
+      document.getElementById("editPrice").value = b.price;
+      document.getElementById("editCategory").value = b.category;
+      openModal('editModal');
+    }
+
+    function saveEdit() {
+      const newName = document.getElementById("editName").value;
+      const newPrice = Number(document.getElementById("editPrice").value);
+      const newCategory = document.getElementById("editCategory").value;
+
+      dealerBikes[editIndex].name = newName;
+      dealerBikes[editIndex].price = newPrice;
+      dealerBikes[editIndex].category = newCategory;
+
+      bikes = bikes.map(b => b.id === dealerBikes[editIndex].id ? dealerBikes[editIndex] : b);
+      localStorage.setItem("bikes", JSON.stringify(bikes));
+      closeModal('editModal');
+      renderTable();
+      alert("✅ Bike details updated!");
+    }
+
+    function markSold(index) {
+      dealerBikes[index].status = "Sold";
+      bikes = bikes.map(b => b.id === dealerBikes[index].id ? dealerBikes[index] : b);
+      localStorage.setItem("bikes", JSON.stringify(bikes));
+      renderTable();
+      alert(`🏁 ${dealerBikes[index].name} marked as Sold!`);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // Chart rendering
+    function renderChart() {
+      const ctx = document.getElementById('viewChart');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: dealerBikes.map(b => b.name),
+          datasets: [{
+            label: 'Views per Bike',
+            data: dealerBikes.map(b => b.views),
+            backgroundColor: '#ff4500'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: '📈 Bike View Analytics', color: '#fff' }
+          },
+          scales: {
+            x: { ticks: { color: '#fff' } },
+            y: { ticks: { color: '#fff' } }
+          }
+        }
+      });
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+
+    // Initial load
+    renderTable();
+  </script>
+</body>
+</html>

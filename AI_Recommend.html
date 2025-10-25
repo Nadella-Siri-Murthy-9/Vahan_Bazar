@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Bike Recommender - VahanBazar</title>
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+  <style>
+    body { background:#111; color:#fff; font-family:Arial; padding:30px; margin:0; }    
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+
+    /* Page */
+    h1 { color:#06d6a0; text-align:center; margin-top:30px; }
+    .box { background:#1a1a1a; padding:20px; border-radius:10px; width:400px; margin:40px auto; }
+    select, input { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:none; }
+    button { background:#06d6a0; color:#000; font-weight:bold; padding:10px 15px; border:none; border-radius:6px; cursor:pointer; }
+    .result { margin-top:20px; background:#222; padding:15px; border-radius:8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>🤖 AI Bike Recommendation</h1>
+  </header>
+
+  <!-- 🤖 AI Recommendation Section -->
+  <h1>🤖 AI Bike Recommendation</h1>
+  <div class="box">
+    <label>Budget (₹)</label>
+    <input type="number" id="budget" placeholder="e.g. 150000">
+
+    <label>Rider Height (cm)</label>
+    <input type="number" id="height" placeholder="e.g. 170">
+
+    <label>Preferred Mileage (kmpl)</label>
+    <input type="number" id="mileage" placeholder="e.g. 45">
+
+    <label>Usage Type</label>
+    <select id="usage">
+      <option value="">-- Select Usage --</option>
+      <option value="commute">Daily Commute</option>
+      <option value="touring">Long Rides / Touring</option>
+      <option value="performance">Performance / Sports</option>
+      <option value="electric">Electric Preference</option>
+    </select>
+
+    <button onclick="recommend()">Recommend Bike</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function recommend() {
+      const budget = Number(document.getElementById('budget').value);
+      const height = Number(document.getElementById('height').value);
+      const mileage = Number(document.getElementById('mileage').value);
+      const usage = document.getElementById('usage').value;
+
+      let best = window.BIKES.filter(b => 
+        b.price <= budget && (!b.specs.mileage || parseInt(b.specs.mileage) >= mileage)
+      );
+
+      if (usage === "commute") best = best.filter(b => b.category === "Commuter" || b.category === "Scooter");
+      else if (usage === "touring") best = best.filter(b => b.category === "Cruiser" || b.category === "Sports");
+      else if (usage === "performance") best = best.filter(b => b.category === "Sports");
+      else if (usage === "electric") best = best.filter(b => b.fuel === "Electric");
+
+      const r = document.getElementById("result");
+      if (best.length === 0) {
+        r.innerHTML = "<p>No perfect match found. Try adjusting your filters.</p>";
+      } else {
+        const suggestion = best[0];
+        r.innerHTML = `
+          <h3>Best Match: ${suggestion.name}</h3>
+          <p>Price: ${formatPrice(suggestion.price)}</p>
+          <p>Mileage: ${suggestion.specs.mileage || "N/A"}</p>
+          <button onclick="goToDetails('${suggestion.id}')">View Details</button>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

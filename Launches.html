@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vahan Bazar - Upcoming Launches</title>
+
+  <!-- Login Guard -->
+  <!-- <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {   
+      alert("Please login to access this page.");
+      window.location.href = "index.html";
+    }
+  </script> -->
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+    /* Page Content */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffd166;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    /* .info {
+      padding: 15px;
+    } */
+
+    .info h3 {
+      margin: 0 0 8px;
+      color: #06d6a0;
+    }
+
+    .info p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .countdown {
+      margin-top: 10px;
+      padding: 10px;
+      background: #222;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+      color: #ffd166;
+    }
+
+    /* .info button {
+      background: #ff4500;
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .info button:hover { background: #e63946; } */
+
+    .info {
+  padding: 15px;
+  text-align: center; /* ✅ Add this line */
+}
+
+.info button {
+  background: #ff4500;
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+  margin-top: 10px;
+  display: inline-block; /* ✅ Ensure it stays centered */
+}
+.info button:hover {
+  background: #e63946;
+}
+
+
+
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html" class="active">Launches</a></li>
+        <li><a href="Sell.html">Sell</a></li>
+        <li><a href="UsedBikes.html">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content">
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+
+    <!-- <select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select> -->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html">Cart</a></li>
+        <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🚀 Launches -->
+  <div class="container">
+    <h2>🚀 Upcoming Bike Launches</h2>
+    <div class="grid" id="launchGrid"></div>
+  </div>
+
+  <script>
+    const launchGrid = document.getElementById("launchGrid");
+    async function viewDetails(id) {
+      try {
+
+        const response = await fetch(`/api/launches/${id}`);
+        console.log(response);
+        if (!response.ok) {
+          throw new Error('Failed to fetch Launch details');
+        }
+        const launchBike = await response.json();
+        localStorage.setItem('launchDetails', JSON.stringify(launchBike));
+        window.location.href = `Details.html?bike=${encodeURIComponent(launchBike.id)}&type=launch`;
+      } catch (error) {
+        console.error('Error fetching Launch bike details:', error);
+        alert('Failed to load Launch bike details. Please try again.');
+      }
+    }
+
+    async function renderLaunches() {
+      try {
+        const response = await fetch('/api/launches');
+        const launches = await response.json();
+        launches.forEach((bike, index) => {
+          launchGrid.innerHTML += `
+            <div class="card">
+              <img src="${bike.img}" alt="${bike.name}">
+              <div class="info">
+                <h3>${bike.name}</h3>
+                <p><b>Expected Price:</b> ${bike.expectedPrice}</p>
+                <p><b>Launch Date:</b> ${new Date(bike.launchDate).toDateString()}</p>
+                <button onclick="viewDetails('${bike.id}')">View Details</button>
+                <div class="countdown" id="countdown-${index}">Calculating countdown...</div>
+              </div>
+            </div>`;
+        });
+        console.log(launches);
+        launches.forEach((bike, index) => startCountdown(bike.launchDate, `countdown-${index}`));
+      } catch (error) {
+        console.error('Error fetching launches:', error);
+        launchGrid.innerHTML = '<p>Error loading launches. Please try again later.</p>';
+      }
+    }
+
+    
+
+    function startCountdown(date, elementId) {
+      const targetDate = new Date(date).getTime();
+      const countdownEl = document.getElementById(elementId);
+
+      const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          clearInterval(interval);
+          countdownEl.innerHTML = "🎉 Launched!";
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s left`;
+      }, 1000);
+    }
+
+    (async () => {
+      await renderLaunches();
+    })();
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

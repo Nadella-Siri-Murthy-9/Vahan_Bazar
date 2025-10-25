@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vahan Bazar - Ride Bookings</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+    .bookings-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .bookings-container h2 {
+      text-align: center;
+      color: #ff4500;
+      margin-bottom: 30px;
+    }
+
+    .booking-item {
+      background: #222;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #ff4500;
+    }
+
+    .booking-item h3 {
+      color: #06d6a0;
+      margin-bottom: 10px;
+    }
+
+    .booking-item p {
+      margin: 5px 0;
+      color: #ccc;
+    }
+
+    .no-bookings {
+      text-align: center;
+      color: #aaa;
+      font-size: 18px;
+    }
+
+    .language-selector {
+      position: relative;
+      display: inline-block;
+    }
+
+    #languageSelect {
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>Ride Bookings</h1>
+  </header>
+
+  <div class="bookings-container">
+    <h2>Ride Bookings</h2>
+    <div id="bookingsList"></div>
+  </div>
+
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Login Guard
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (!loggedInUser) {
+      alert("Please login to access this page.");
+      window.location.href = "index.html";
+    }
+
+    // Load bookings
+    async function loadBookings() {
+      try {
+        const response = await fetch('/api/bookride');
+        const bookings = await response.json();
+        const container = document.getElementById('bookingsList');
+        if (bookings.length === 0) {
+          container.innerHTML = '<p class="no-bookings">No ride bookings found.</p>';
+          return;
+        }
+        container.innerHTML = bookings.map(booking => `
+          <div class="booking-item">
+            <h3>${booking.bikeName} (${booking.bikeBrand})</h3>
+            <p><strong>Full Name:</strong> ${booking.fullName}</p>
+            <p><strong>Phone Number:</strong> ${booking.phoneNumber}</p>
+            <p><strong>Age:</strong> ${booking.age}</p>
+            <p><strong>Preferred Date & Time:</strong> ${new Date(booking.preferredDateAndTime).toLocaleString()}</p>
+            <p><strong>Pickup Location:</strong> ${booking.PreferredPickupLocation}</p>
+            <p><strong>User Email:</strong> ${booking.userEmail}</p>
+            <p><strong>Booked At:</strong> ${new Date(booking.createdAt).toLocaleString()}</p>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Error loading bookings:', error);
+        document.getElementById('bookingsList').innerHTML = '<p class="no-bookings">Error loading bookings.</p>';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      localStorage.removeItem("loggedInUserEmail");
+      window.location.href = "index.html";
+    }
+
+    // Load on page load
+    loadBookings();
+  </script>
+</body>
+</html>

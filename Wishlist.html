@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist - VahanBazar</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+
+    /* ✅ Page Layout */
+    .container {
+      padding: 40px 6%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffd166;
+      margin-bottom: 35px;
+      font-size: 30px;
+    }
+
+    /* ✅ Wishlist Grid */
+    .bike-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    /* ✅ Card Styling */
+    .bike-card {
+      background: linear-gradient(145deg, #1a1a1a, #202020);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bike-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(255,69,0,0.3);
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-bottom: 2px solid #222;
+      background: #000;
+    }
+
+    .bike-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .bike-info h3 {
+      color: #06d6a0;
+      margin: 0 0 10px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .bike-info p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .bike-info b {
+      color: #ffd166;
+    }
+
+    .bike-info button {
+      background: #ff4500;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      padding: 10px 14px;
+      cursor: pointer;
+      margin: 8px 4px 0 0;
+      transition: background 0.3s ease;
+      font-size: 14px;
+    }
+
+    .bike-info button:hover {
+      background: #e63946;
+    }
+
+    .bike-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 18px;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 14px;
+      border-top: 2px solid #222;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Header -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html">Launches</a></li>
+        <li><a href="Sell.html">Sell</a></li>
+        <li><a href="UsedBikes.html">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content">
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+
+    <!-- <select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select> -->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html">Cart</a></li>
+        <li><a href="Wishlist.html" class="active">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ Wishlist Section -->
+  <div class="container">
+    <h1>❤️ Your Wishlist</h1>
+    <div class="bike-grid" id="wishlistGrid"></div>
+  </div>
+
+  <footer>© 2025 VahanBazar. All Rights Reserved.</footer>
+
+  <script>
+    const wishlistGrid = document.getElementById("wishlistGrid");
+
+    function loadWishlist() {
+      return JSON.parse(localStorage.getItem("wishlistBikes")) || [];
+    }
+
+    function renderWishlist() {
+      const list = loadWishlist();
+
+      if (list.length === 0) {
+        wishlistGrid.innerHTML = "<p style='text-align:center;color:#bbb;'>Your wishlist is empty.</p>";
+        return;
+      }
+
+      wishlistGrid.innerHTML = list.map(bike => `
+        <div class="bike-card">
+          <img src="${(bike.images && bike.images[0]) || 'https://source.unsplash.com/400x250/?motorbike'}" alt="${bike.name}">
+          <div class="bike-info">
+            <h3>${bike.name}</h3>
+            <p><b>Price:</b> ₹${bike.price.toLocaleString()}</p>
+            ${bike.owner ? `<p><b>Owner:</b> ${bike.owner}</p>` : ""}
+            <div class="bike-buttons">
+              <button onclick="viewDetails('${bike.id}')">View Details</button>
+              <button onclick="removeFromWishlist('${bike.id}')">🗑 Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewDetails(id) {
+      window.location.href = `Details.html?bike=${encodeURIComponent(id)}`;
+    }
+
+    function removeFromWishlist(id) {
+      let list = loadWishlist();
+      const removed = list.find(b => b.id == id);
+      list = list.filter(b => b.id != id);
+      localStorage.setItem("wishlistBikes", JSON.stringify(list));
+      if (removed) {
+        alert(`❌ Removed ${removed.name} from wishlist`);
+      }
+      renderWishlist();
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("Logged out successfully!");
+      window.location.href = "login.html";
+    }
+
+    window.onload = renderWishlist;
+  </script>
+</body>
+</html>

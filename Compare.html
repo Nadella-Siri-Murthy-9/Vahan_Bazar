@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vahan Bazar - Compare Bikes</title>
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0d0d0d;
+      color: #f2f2f2;
+    }
+
+    /* 🔙 Back Header */
+    header {
+      background: #000;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .back-btn:hover {
+      transform: scale(1.1);
+      color: #ff4500;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 25px;
+      color: #ff4500;
+    }
+
+    .compare-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin: 30px auto;
+      max-width: 1000px;
+    }
+
+    .bike-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      width: 300px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .bike-card:hover { transform: scale(1.03); }
+
+    .bike-card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .bike-card h3 { margin: 10px 0 5px; color: #ff6347; }
+    .bike-card p { font-size: 14px; margin: 5px 0; color: #ccc; }
+
+    .remove-btn {
+      position: absolute; top: 10px; right: 10px;
+      background: #e63946; border: none; color: white;
+      padding: 4px 8px; border-radius: 50%; cursor: pointer;
+      font-weight: bold; font-size: 12px;
+    }
+
+    .compare-table {
+      margin: 40px auto;
+      max-width: 1100px;
+      width: 90%;
+      border-collapse: collapse;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .compare-table th, .compare-table td {
+      border: 1px solid #333;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .compare-table th {
+      background: #222;
+      color: #ffd166;
+      font-weight: bold;
+    }
+
+    .compare-table td { background: #1a1a1a; }
+    .better { color: #00ff88; font-weight: bold; }
+    .worse { color: #ff4b4b; font-weight: bold; }
+
+    select, button {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+    }
+
+    select { background: #222; color: #fff; margin-right: 10px; }
+    button {
+      background: #ff4500;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #ff6347; }
+
+    .controls { text-align: center; margin-top: 30px; }
+
+    .winner-banner {
+      background: linear-gradient(135deg, #ff4500, #ff6347);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin: 30px auto;
+      max-width: 800px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4);
+      display: none;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .winner-banner h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .winner-banner p {
+      margin: 5px 0;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .winner-banner .trophy {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔙 Back Arrow Header -->
+  <header>
+    <button class="back-btn" onclick="goBack()">&#8592;</button>
+  </header>
+
+  <h2>⚖️ Bike Comparison</h2>
+
+  <div class="compare-container" id="compareContainer"></div>
+
+  <div class="controls">
+    <select id="bikeSelect">
+      <option value="">Select another bike to compare</option>
+    </select>
+    <button onclick="addComparison()">➕ Add Bike</button>
+    <button onclick="resetComparison()">🔄 Reset Comparison</button>
+  </div>
+
+  <table class="compare-table" id="compareTable" style="display:none;">
+    <thead>
+      <tr>
+        <th>Specification</th>
+        <th id="col1"></th>
+        <th id="col2"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Price</td><td id="price1"></td><td id="price2"></td></tr>
+      <tr><td>Engine</td><td id="engine1"></td><td id="engine2"></td></tr>
+      <tr><td>Mileage</td><td id="mileage1"></td><td id="mileage2"></td></tr>
+      <tr><td>Fuel Type</td><td id="fuel1"></td><td id="fuel2"></td></tr>
+      <tr><td>Max Power</td><td id="power1"></td><td id="power2"></td></tr>
+      <tr><td>Max Torque</td><td id="torque1"></td><td id="torque2"></td></tr>
+    </tbody>
+  </table>
+
+  <div class="winner-banner" id="winnerBanner">
+    <div class="trophy">🏆</div>
+    <h3 id="winnerName"></h3>
+    <p id="winnerReason"></p>
+  </div>
+
+  <footer>© 2025 VahanBazar. All Rights Reserved.</footer>
+
+  <script>
+    // 🔙 Go back to the details page
+    function goBack() {
+      const ref = document.referrer;
+      if (ref && ref.includes("Details.html")) {
+        window.location.href = ref;
+      } else {
+        window.history.back();
+      }
+    }
+
+    const compareContainer = document.getElementById("compareContainer");
+    const compareTable = document.getElementById("compareTable");
+    const bikeSelect = document.getElementById("bikeSelect");
+    let bikes = [];
+    const saved = JSON.parse(localStorage.getItem("compareBike"));
+    let selected = [];
+    if (saved) selected.push(saved);
+
+    // Fetch bikes from database
+    async function loadBikes() {
+      try {
+        const response = await fetch('http://localhost:3000/api/bikes');
+        if (!response.ok) {
+          throw new Error('Failed to fetch bikes from database');
+        }
+        bikes = await response.json();
+        
+        // Fill dropdown with bikes from database
+        bikeSelect.innerHTML = '<option value="">Select another bike to compare</option>';
+        bikes.forEach(b => {
+          const opt = document.createElement("option");
+          opt.value = b.id;
+          opt.textContent = b.name;
+          bikeSelect.appendChild(opt);
+        });
+        
+        renderCards();
+      } catch (error) {
+        console.error('Error loading bikes:', error);
+        alert('Failed to load bikes from database. Please make sure the server is running.');
+      }
+    }
+
+    function renderCards() {
+      compareContainer.innerHTML = selected.map((bike, i) => `
+        <div class="bike-card">
+          <button class="remove-btn" onclick="removeBike(${i})">×</button>
+          <img src="${bike.image || bike.images?.[0] || 'https://source.unsplash.com/400x300/?motorbike'}" alt="${bike.name}">
+          <h3>${bike.name}</h3>
+          <p><b>Brand:</b> ${bike.brand}</p>
+          <p><b>Price:</b> ₹${bike.price.toLocaleString()}</p>
+          <p><b>Fuel:</b> ${bike.fuel}</p>
+        </div>
+      `).join('');
+      if (selected.length === 2) fillTable(selected[0], selected[1]);
+      else compareTable.style.display = "none";
+    }
+
+    function addComparison() {
+      const id = parseInt(bikeSelect.value);
+      if (!id) return alert("⚠️ Please select a bike.");
+      const b = bikes.find(x => x.id === id);
+      if (!b) return alert("Bike not found!");
+      if (selected.length >= 2) return alert("⚠️ You can compare only two bikes at a time!");
+      selected.push(b);
+      renderCards();
+    }
+
+    function removeBike(i) { selected.splice(i, 1); renderCards(); }
+    function resetComparison() { selected = []; localStorage.removeItem("compareBike"); renderCards(); }
+
+    function fillTable(b1, b2) {
+      compareTable.style.display = "table";
+      document.getElementById("col1").textContent = b1.name;
+      document.getElementById("col2").textContent = b2.name;
+
+      document.getElementById("price1").textContent = "₹" + b1.price.toLocaleString();
+      document.getElementById("price2").textContent = "₹" + b2.price.toLocaleString();
+      document.getElementById("engine1").textContent = b1.engine || b1.specs?.engine || "-";
+      document.getElementById("engine2").textContent = b2.engine || b2.specs?.engine || "-";
+      document.getElementById("mileage1").textContent = b1.mileage || b1.specs?.mileage || "-";
+      document.getElementById("mileage2").textContent = b2.mileage || b2.specs?.mileage || "-";
+      document.getElementById("fuel1").textContent = b1.fuel;
+      document.getElementById("fuel2").textContent = b2.fuel;
+      document.getElementById("power1").textContent = b1.specs?.power || "-";
+      document.getElementById("power2").textContent = b2.specs?.power || "-";
+      document.getElementById("torque1").textContent = b1.specs?.torque || "-";
+      document.getElementById("torque2").textContent = b2.specs?.torque || "-";
+
+      highlightBetter(b1, b2);
+    }
+
+    function highlightBetter(b1, b2) {
+      document.querySelectorAll(".better, .worse").forEach(el => el.classList.remove("better", "worse"));
+      const num = (s) => parseFloat(String(s).replace(/[^\d.]/g, "")) || 0;
+
+      num(b1.price) < num(b2.price)
+        ? document.getElementById("price1").classList.add("better")
+        : document.getElementById("price2").classList.add("better");
+
+      const mileage1 = num(b1.mileage || b1.specs?.mileage);
+      const mileage2 = num(b2.mileage || b2.specs?.mileage);
+      mileage1 > mileage2
+        ? document.getElementById("mileage1").classList.add("better")
+        : document.getElementById("mileage2").classList.add("better");
+
+      num(b1.specs?.power) > num(b2.specs?.power)
+        ? document.getElementById("power1").classList.add("better")
+        : document.getElementById("power2").classList.add("better");
+
+      num(b1.specs?.torque) > num(b2.specs?.torque)
+        ? document.getElementById("torque1").classList.add("better")
+        : document.getElementById("torque2").classList.add("better");
+
+      // Determine the winner
+      determineWinner(b1, b2);
+    }
+
+    function determineWinner(b1, b2) {
+      const num = (s) => parseFloat(String(s).replace(/[^\d.]/g, "")) || 0;
+      
+      let score1 = 0;
+      let score2 = 0;
+      let reasons = [];
+
+      // Price comparison (lower is better)
+      if (num(b1.price) < num(b2.price)) {
+        score1++;
+        reasons.push(`${b1.name} is more affordable`);
+      } else if (num(b2.price) < num(b1.price)) {
+        score2++;
+        reasons.push(`${b2.name} is more affordable`);
+      }
+
+      // Mileage comparison (higher is better)
+      const mileage1 = num(b1.mileage || b1.specs?.mileage);
+      const mileage2 = num(b2.mileage || b2.specs?.mileage);
+      if (mileage1 > mileage2) {
+        score1++;
+        reasons.push(`${b1.name} has better mileage`);
+      } else if (mileage2 > mileage1) {
+        score2++;
+        reasons.push(`${b2.name} has better mileage`);
+      }
+
+      // Power comparison (higher is better)
+      const power1 = num(b1.specs?.power);
+      const power2 = num(b2.specs?.power);
+      if (power1 > power2 && power1 > 0) {
+        score1++;
+        reasons.push(`${b1.name} has more power`);
+      } else if (power2 > power1 && power2 > 0) {
+        score2++;
+        reasons.push(`${b2.name} has more power`);
+      }
+
+      // Torque comparison (higher is better)
+      const torque1 = num(b1.specs?.torque);
+      const torque2 = num(b2.specs?.torque);
+      if (torque1 > torque2 && torque1 > 0) {
+        score1++;
+        reasons.push(`${b1.name} has more torque`);
+      } else if (torque2 > torque1 && torque2 > 0) {
+        score2++;
+        reasons.push(`${b2.name} has more torque`);
+      }
+
+      // Display winner
+      const winnerBanner = document.getElementById("winnerBanner");
+      const winnerName = document.getElementById("winnerName");
+      const winnerReason = document.getElementById("winnerReason");
+
+      if (score1 > score2) {
+        winnerName.textContent = `🎉 ${b1.name} is the Better Choice!`;
+        winnerReason.textContent = `Winner with ${score1} out of ${score1 + score2} key advantages`;
+        winnerBanner.style.display = "block";
+      } else if (score2 > score1) {
+        winnerName.textContent = `🎉 ${b2.name} is the Better Choice!`;
+        winnerReason.textContent = `Winner with ${score2} out of ${score1 + score2} key advantages`;
+        winnerBanner.style.display = "block";
+      } else {
+        winnerName.textContent = `🤝 It's a Tie!`;
+        winnerReason.textContent = `Both bikes have equal advantages. Choose based on your personal preference!`;
+        winnerBanner.style.display = "block";
+      }
+    }
+
+    // Load bikes from database on page load
+    loadBikes();
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instant Bike Insurance Quotes</title>
+  <style>
+    body {
+      background: #101010;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+    /* ✅ Card Styling */
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      margin: 80px auto 0 auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    select, input, button {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 15px;
+    }
+
+    button {
+      background: linear-gradient(45deg,#ff4500,#ff6a00);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255,69,0,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>🛡️ Get Instant Insurance Quotes</h1>
+  </header>
+
+  <!-- ✅ Content -->
+  <div class="card">
+    <select id="company">
+      <option value="ICICI">ICICI Lombard</option>
+      <option value="HDFC">HDFC ERGO</option>
+      <option value="Bajaj">Bajaj Allianz</option>
+    </select>
+    <input type="number" id="value" placeholder="Bike Value (₹)">
+    <button onclick="getQuote()">Get Quote</button>
+    <p id="quoteResult"></p>
+  </div>
+
+  <script>
+    function getQuote() {
+      const company = document.getElementById('company').value;
+      const value = +document.getElementById('value').value;
+      let rate = company === "ICICI" ? 0.022 : company === "HDFC" ? 0.020 : 0.018;
+      const quote = value * rate;
+      document.getElementById('quoteResult').innerText =
+        `💰 Estimated Premium: ₹${quote.toFixed(2)} per year (${company})`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vahan Bazar - Orders</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: #fff;
+    }
+
+    /* ✅ Navbar */
+    header {
+      background: black;
+      display: flex;
+      align-items: center;
+      padding: 15px 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-arrow {
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform 0.2s ease;
+    }
+
+    .back-arrow:hover {
+      transform: translateX(-4px);
+      color: #ff4500;
+    }
+
+    header h1 {
+      flex: 1;
+      text-align: center;
+      font-size: 24px;
+      margin: 0;
+      color: #ffcc33;
+      font-weight: 600;
+    }
+
+    .orders-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #1a1a1a;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255, 69, 0, 0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff6347;
+      margin-bottom: 30px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .status-message {
+      text-align: center;
+      color: #ccc;
+      font-size: 16px;
+      padding: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+    }
+
+    thead {
+      background: #222;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 69, 0, 0.08);
+    }
+
+    .price {
+      color: #06d6a0;
+      font-weight: 600;
+    }
+
+    .timestamp {
+      color: #9aa0a6;
+      font-size: 13px;
+    }
+
+    footer {
+      background: #000;
+      color: #888;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      border-top: 2px solid #ff4500;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navbar with Back Arrow -->
+  <header>
+    <a href="Home.html" class="back-arrow">←</a>
+    <h1>📦 Recent Orders</h1>
+  </header>
+
+  <div class="orders-container">
+    <h1>📦 Recent Orders</h1>
+    <div id="status" class="status-message">Loading orders...</div>
+    <div style="overflow-x:auto;">
+      <table id="ordersTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Brand</th>
+            <th>Fuel</th>
+            <th>Price</th>
+            <th>On-Route Price</th>
+            <th>User</th>
+            <th>Email</th>
+            <th>Ordered On</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>© 2025 VahanBazar | Ride Smarter. Live Bolder.</footer>
+
+  <script>
+    const API_BASE_URL = (() => {
+      const { protocol, hostname, origin } = window.location;
+      const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
+      if (protocol === 'file:' || (isLocalhost && origin !== 'http://localhost:3000')) {
+        return 'http://localhost:3000';
+      }
+      return origin;
+    })();
+
+    async function fetchOrders() {
+      const statusEl = document.getElementById('status');
+      const tableEl = document.getElementById('ordersTable');
+      const tbodyEl = document.getElementById('ordersBody');
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/orders`);
+
+        if (!response.ok) {
+          throw new Error('Failed to load orders.');
+        }
+
+        const orders = await response.json();
+
+        if (!Array.isArray(orders) || orders.length === 0) {
+          statusEl.textContent = 'No orders found yet.';
+          return;
+        }
+
+        tableEl.style.display = 'table';
+        statusEl.style.display = 'none';
+
+        tbodyEl.innerHTML = orders.map(order => `
+          <tr>
+            <td>${order.name}</td>
+            <td>${order.brand}</td>
+            <td>${order.fuel}</td>
+            <td class="price">₹${Number(order.price).toLocaleString()}</td>
+            <td class="price">₹${Number(order.onRoutePrice).toLocaleString()}</td>
+            <td>${order.user}</td>
+            <td>${order.userEmail}</td>
+            <td class="timestamp">${new Date(order.createdAt).toLocaleString()}</td>
+          </tr>
+        `).join('');
+      } catch (error) {
+        console.error('Orders fetch error:', error);
+        statusEl.textContent = 'Unable to fetch orders. Please try again later.';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      alert('Logged out successfully!');
+      window.location.href = 'login.html';
+    }
+
+    fetchOrders();
+  </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Used Bikes for Sale - VahanBazar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Shared Data -->
+  <script src="app-data.js"></script>
+  <script src="common.js"></script>
+
+  <style>
+    /* ======= Global Styles ======= */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* === HEADER / NAVBAR === */
+    header {
+      background: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo a {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .logo  {
+      color: #e63946;
+      font-size: 26px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff6347; }
+    nav ul li a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #ff4500;
+      border-radius: 3px;
+    }
+    nav ul li a.active {
+      color: #fff; /* keep white text */
+    }
+
+    .logout-link {
+      background: #ff4500;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .logout-link:hover {
+      background: #e63946;
+    }
+
+
+    /* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #111;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff4500;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.dropdown > a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.dropdown > a:hover {
+  color: #ff4500;
+}
+
+
+    /* ======= Page Layout ======= */
+    .container {
+      padding: 40px 6%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #06d6a0;
+      margin-bottom: 30px;
+      font-size: 30px;
+    }
+
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 10px 42px 10px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      background: #1f1f1f;
+      color: #fff;
+    }
+
+    .mic-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .mic-btn:hover {
+      color: #00ffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #131313;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 30px;
+    }
+
+    .filters select {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      background: #1f1f1f;
+      color: #fff;
+      min-width: 160px;
+    }
+
+    /* ======= Grid ======= */
+    .bike-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      justify-items: center;
+    }
+
+    /* ======= Bike Cards ======= */
+    .bike-card {
+      background: linear-gradient(145deg, #1a1a1a, #202020);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bike-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(255,69,0,0.3);
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-bottom: 2px solid #222;
+      background: #000;
+    }
+
+    .bike-info {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .bike-info h3 {
+      color: #ffd166;
+      margin-bottom: 10px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .bike-info p {
+      color: #ccc;
+      margin: 6px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .bike-info b {
+      color: #06d6a0;
+    }
+
+    .bike-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bike-info button {
+      background: #ff4500;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-size: 14px;
+    }
+
+    .bike-info button:hover {
+      background: #e63946;
+    }
+
+    /* Button Styles for Cart, Wishlist, Details */
+    .btn-cart {
+      background: #007bff !important;
+      color: #fff !important;
+    }
+
+    .btn-cart:hover {
+      background: #0056b3 !important;
+    }
+
+    .btn-cart.added {
+      background: #00c853 !important;
+      color: #000 !important;
+    }
+
+    .btn-wishlist {
+      background: #444 !important;
+      color: #fff !important;
+    }
+
+    .btn-wishlist:hover {
+      background: #555 !important;
+    }
+
+    .btn-wishlist.active {
+      background: gold !important;
+      color: #000 !important;
+    }
+
+    .btn-details {
+      background: #ff4500 !important;
+    }
+
+    .btn-details:hover {
+      background: #e63946 !important;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 18px;
+      margin-top: 50px;
+      color: #aaa;
+      font-size: 14px;
+      border-top: 2px solid #222;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Navbar -->
+  <header>
+    <div class="logo"><a href="Home.html">VahanBazar</a></div>
+    <nav>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="Bikes.html">Vehicles</a></li>
+        <li><a href="Launches.html">Launches</a></li>
+        <li><a href="Sell.html">Sell</a></li>
+        <li><a href="UsedBikes.html" class="active">Used Bikes</a></li>
+        <li class="dropdown">
+      <a href="#">Smart Tools ▼</a>
+      <ul class="dropdown-content">
+        <li><a href="LoanPredictor.html">Bike Loan Predictor</a></li>
+        <li><a href="InsuranceQuotes.html">Insurance Quotes</a></li>
+        <li><a href="PriceTrends.html">Price Trends</a></li>
+        <li><a href="AI_Recommend.html">AIBot</a></li>
+        <li><a href="EVLocator.html">EVs Chargers</a></li>
+      </ul>
+    </li>
+
+    <!-- <select id="languageSelect" onchange="changeLanguage(this.value)" style="padding:6px 10px; border-radius:6px;">
+  <option value="en">English</option>
+  <option value="hi">हिंदी</option>
+  <option value="te">తెలుగు</option>
+  <option value="ta">தமிழ்</option>
+</select> -->
+
+        <li class="dropdown">
+          <a href="#">Your Bookings ▼</a>
+          <ul class="dropdown-content">
+            <li><a href="RideBookings.html">Ride Bookings</a></li>
+            <li><a href="Orders.html">Orders</a></li>
+            <li><a href="customization.html">Customizations</a></li>
+          </ul>
+        </li>
+        <li><a href="Cart.html">Cart</a></li>
+        <li><a href="Wishlist.html">❤️</a></li>
+        <li><a href="#" onclick="logout()" class="logout-link">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ Used Bikes Section -->
+  <div class="container">
+    <h1>🏍️ Used Bikes for Sale</h1>
+    <div class="search-bar">
+      <div class="search-container">
+        <input type="text" id="search" placeholder="🔍 Search used bikes..." />
+        <button class="mic-btn" onclick="startVoiceSearch()"><i class="fa-solid fa-microphone"></i></button>
+      </div>
+    </div>
+    <div class="filters">
+      <select id="brandFilter">
+        <option value="">All Brands</option>
+      </select>
+      <select id="fuelFilter">
+        <option value="">All Fuel Types</option>
+      </select>
+      <select id="sortFilter">
+        <option value="">Sort By</option>
+        <option value="nameAsc">Name (A-Z)</option>
+        <option value="priceLowHigh">Price (Low-High)</option>
+        <option value="priceHighLow">Price (High-Low)</option>
+      </select>
+      <select id="priceFilter">
+        <option value="">All Prices</option>
+      </select>
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+      </select>
+      <select id="vehicleTypeFilter">
+        <option value="">All Vehicle Types</option>
+      </select>
+    </div>
+    <div class="bike-grid" id="usedBikeList"></div>
+  </div>
+
+  <footer>© 2025 VahanBazar. All Rights Reserved.</footer>
+
+  <script>
+    async function loadUserListings() {
+      try {
+        const response = await fetch('/api/used-bikes');
+        if (!response.ok) {
+          throw new Error('Failed to fetch used bikes');
+        }
+        return await response.json();
+      } catch (error) {
+        console.error('Error loading used bikes:', error);
+        return [];
+      }
+    }
+
+    const usedBikeList = document.getElementById("usedBikeList");
+    const search = document.getElementById("search");
+    const brandFilter = document.getElementById("brandFilter");
+    const fuelFilter = document.getElementById("fuelFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const priceFilter = document.getElementById("priceFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const vehicleTypeFilter = document.getElementById("vehicleTypeFilter");
+
+    let usedBikes = [];
+    let groupedVehicleTypes = new Map();
+
+    function getPrimaryImage(bike) {
+      if (Array.isArray(bike.images) && bike.images.length > 0) return bike.images[0];
+      if (bike.image) return bike.image;
+      if (bike.img) return bike.img;
+      return 'https://source.unsplash.com/400x250/?motorbike';
+    }
+
+    function resolveVehicleType(bike) {
+      const directValue = (bike.vehicleType || bike.vehicle || '').trim();
+      if (directValue) return directValue;
+
+      const category = (bike.category || '').toLowerCase();
+      const fuel = (bike.fuel || '').toLowerCase();
+      if (category === 'scooter') return 'Scooters';
+      if (fuel === 'electric') return 'EVs';
+      return 'Bikes';
+    }
+
+    function populateBrandFilter() {
+      const brandMap = new Map();
+      usedBikes.forEach(bike => {
+        const label = (bike.brand || '').trim();
+        if (!label) return;
+        const key = label.toLowerCase();
+        if (!brandMap.has(key)) brandMap.set(key, label);
+      });
+
+      const options = ["<option value=''>All Brands</option>",
+        ...Array.from(brandMap.values())
+          .sort((a, b) => a.localeCompare(b))
+          .map(brand => `<option value="${brand}">${brand}</option>`)
+      ].join('');
+      brandFilter.innerHTML = options;
+    }
+
+    function populateFuelFilter() {
+      const fuelSet = new Set();
+      usedBikes.forEach(bike => {
+        const value = (bike.fuel || '').trim();
+        if (!value) return;
+        fuelSet.add(value);
+      });
+
+      const options = ["<option value=''>All Fuel Types</option>",
+        ...Array.from(fuelSet).sort((a, b) => a.localeCompare(b))
+          .map(fuel => `<option value="${fuel}">${fuel}</option>`)
+      ].join('');
+      fuelFilter.innerHTML = options;
+    }
+
+    function populateCategoryFilter() {
+      const categorySet = new Set();
+      usedBikes.forEach(bike => {
+        const value = (bike.category || '').trim();
+        if (!value) return;
+        categorySet.add(value);
+      });
+
+      const options = ["<option value=''>All Categories</option>",
+        ...Array.from(categorySet).sort((a, b) => a.localeCompare(b))
+          .map(category => `<option value="${category}">${category}</option>`)
+      ].join('');
+      categoryFilter.innerHTML = options;
+    }
+
+    function populateVehicleTypeFilter() {
+      groupedVehicleTypes = new Map();
+      usedBikes.forEach(bike => {
+        const label = resolveVehicleType(bike);
+        if (!label) return;
+        if (!groupedVehicleTypes.has(label)) groupedVehicleTypes.set(label, []);
+        groupedVehicleTypes.get(label).push(bike);
+      });
+
+      const options = ["<option value=''>All Vehicle Types</option>",
+        ...Array.from(groupedVehicleTypes.keys()).sort((a, b) => a.localeCompare(b))
+          .map(vehicle => `<option value="${vehicle}">${vehicle}</option>`)
+      ].join('');
+      vehicleTypeFilter.innerHTML = options;
+    }
+
+    function populatePriceFilter() {
+      priceFilter.innerHTML = `
+        <option value="">All Prices</option>
+        <option value="1">Under ₹1 Lakh</option>
+        <option value="2">₹1 Lakh - ₹2 Lakh</option>
+        <option value="3">Above ₹2 Lakh</option>
+      `;
+    }
+
+    function startVoiceSearch() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Sorry, your browser doesn't support voice search.");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-IN';
+      recognition.start();
+      recognition.onresult = function(event) {
+        let voiceInput = event.results[0][0].transcript;
+        voiceInput = voiceInput.replace(/[.,!?]/g, "").trim();
+        search.value = voiceInput;
+        filterUsedBikes();
+      };
+    }
+
+    function displayUsedBikes(list) {
+      usedBikeList.innerHTML = '';
+      if (!list.length) {
+        usedBikeList.innerHTML = "<p style='text-align:center;color:#bbb;'>No used bikes found.</p>";
+        return;
+      }
+
+      // Get current cart and wishlist state
+      const wishlistData = JSON.parse(localStorage.getItem("wishlistBikes")) || [];
+      const cartData = JSON.parse(localStorage.getItem("cartBikes")) || [];
+
+      usedBikeList.innerHTML = list.map(bike => {
+        const isWishlisted = wishlistData.some(b => b.id == bike.id);
+        const inCart = cartData.some(b => b.id == bike.id);
+        
+        return `
+        <div class="bike-card">
+          <img src="${getPrimaryImage(bike)}" alt="${bike.name}">
+          <div class="bike-info">
+            <h3>${bike.name}</h3>
+            <p><b>Brand:</b> ${bike.brand || 'N/A'}</p>
+            <p><b>Price:</b> ₹${Number(bike.price || 0).toLocaleString()}</p>
+            ${bike.owner ? `<p><b>Owner:</b> ${bike.owner}</p>` : ''}
+            ${bike.year ? `<p><b>Year:</b> ${bike.year}</p>` : ''}
+            ${bike.fuel ? `<p><b>Fuel:</b> ${bike.fuel}</p>` : ''}
+            ${bike.category ? `<p><b>Category:</b> ${bike.category}</p>` : ''}
+            <div class="bike-buttons">
+              <button class="btn-cart ${inCart ? 'added' : ''}" onclick="toggleCart('${bike.id}')">
+                ${inCart ? "✔ Added" : "🛒 Add to Cart"}
+              </button>
+              <button class="btn-wishlist ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist('${bike.id}')">
+                ${isWishlisted ? "★ Wishlisted" : "☆ Wishlist"}
+              </button>
+              <button class="btn-details" onclick="viewDetails('${bike.id}')">View Details</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function filterUsedBikes() {
+      const searchText = (search.value || '').toLowerCase();
+      const brand = brandFilter.value;
+      const fuel = fuelFilter.value;
+      const sort = sortFilter.value;
+      const price = priceFilter.value;
+      const category = categoryFilter.value;
+      const vehicleType = vehicleTypeFilter.value;
+
+      let filtered = usedBikes.filter(bike =>
+        (bike.name || '').toLowerCase().includes(searchText) &&
+        (brand === '' || bike.brand === brand) &&
+        (fuel === '' || bike.fuel === fuel) &&
+        (category === '' || bike.category === category)
+      );
+
+      if (vehicleType) {
+        filtered = filtered.filter(bike => resolveVehicleType(bike) === vehicleType);
+      }
+
+      if (price === '1') filtered = filtered.filter(bike => Number(bike.price) < 100000);
+      else if (price === '2') filtered = filtered.filter(bike => Number(bike.price) >= 100000 && Number(bike.price) <= 200000);
+      else if (price === '3') filtered = filtered.filter(bike => Number(bike.price) > 200000);
+
+      if (sort === 'nameAsc') filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      else if (sort === 'priceLowHigh') filtered.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      else if (sort === 'priceHighLow') filtered.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+
+      displayUsedBikes(filtered);
+    }
+
+    async function loadAndRenderUsedBikes() {
+      usedBikes = await loadUserListings();
+      populateBrandFilter();
+      populateFuelFilter();
+      populateCategoryFilter();
+      populateVehicleTypeFilter();
+      populatePriceFilter();
+      filterUsedBikes();
+    }
+
+    async function viewDetails(id) {
+      try {
+        const response = await fetch(`/api/used-bikes/${id}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch bike details');
+        }
+        const bike = await response.json();
+        localStorage.setItem('usedBikeDetails', JSON.stringify(bike));
+        window.location.href = `Details.html?bike=${encodeURIComponent(bike.id)}&type=used`;
+      } catch (error) {
+        console.error('Error fetching bike details:', error);
+        alert('Failed to load bike details. Please try again.');
+      }
+    }
+
+    // Toggle Cart Function (Add/Remove)
+    function toggleCart(bikeId) {
+      let cart = JSON.parse(localStorage.getItem("cartBikes")) || [];
+      const bike = usedBikes.find(b => b.id == bikeId);
+      if (!bike) return alert("Bike not found!");
+
+      const exists = cart.some(b => b.id == bikeId);
+      if (exists) {
+        cart = cart.filter(b => b.id !== bikeId);
+        alert(`🗑️ Removed ${bike.name} from Cart`);
+      } else {
+        cart.push(bike);
+        alert(`🛒 Added ${bike.name} to Cart`);
+      }
+      localStorage.setItem("cartBikes", JSON.stringify(cart));
+      filterUsedBikes(); // Refresh display to update button state
+    }
+
+    // Toggle Wishlist Function (Add/Remove)
+    function toggleWishlist(bikeId) {
+      let wishlist = JSON.parse(localStorage.getItem("wishlistBikes")) || [];
+      const bike = usedBikes.find(b => b.id == bikeId);
+      if (!bike) return alert("Bike not found!");
+
+      const exists = wishlist.some(b => b.id == bikeId);
+      if (exists) {
+        wishlist = wishlist.filter(b => b.id !== bikeId);
+        alert(`❌ Removed ${bike.name} from Wishlist`);
+      } else {
+        wishlist.push(bike);
+        alert(`❤️ Added ${bike.name} to Wishlist`);
+      }
+      localStorage.setItem("wishlistBikes", JSON.stringify(wishlist));
+      filterUsedBikes(); // Refresh display to update button state
+    }
+
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      alert('Logged out successfully!');
+      window.location.href = 'login.html';
+    }
+
+    [search, brandFilter, fuelFilter, sortFilter, priceFilter, categoryFilter, vehicleTypeFilter]
+      .forEach(element => element.addEventListener('input', filterUsedBikes));
+
+    [brandFilter, fuelFilter, sortFilter, priceFilter, categoryFilter, vehicleTypeFilter]
+      .forEach(element => element.addEventListener('change', filterUsedBikes));
+
+    window.addEventListener('load', loadAndRenderUsedBikes);
+  </script>
+</body>
+</html>
